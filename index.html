@@ -1,105 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Geometric Landing Page</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* Custom styles complementing Tailwind */
-        body {
-            font-family: 'Inter', sans-serif;
-            /* Tailwind classes bg-black text-neutral-300 handle base colors */
-        }
-
-        .tile {
-            /* Base styling for tiles, further enhanced by Tailwind */
-            /* Tailwind classes used: w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 bg-neutral-900 border border-neutral-700 rounded-md flex flex-col items-center justify-center text-center p-3 sm:p-4 cursor-pointer */
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out, color 0.3s ease-in-out;
-            animation: pulseBorder 3s infinite linear; /* Continuous subtle animation */
-        }
-
-        /* Keyframes for the subtle border pulsing animation */
-        @keyframes pulseBorder {
-            0%, 100% {
-                border-color: #3f3f46; /* Equivalent to Tailwind's neutral-700 */
-            }
-            50% {
-                border-color: #737373; /* Equivalent to Tailwind's neutral-500, for a subtle glow */
-            }
-        }
-
-        .tile:hover {
-            animation-play-state: paused; /* Pause the pulse animation on hover */
-            border-color: #ffffff; /* White border on hover */
-            color: #ffffff; /* White text on hover */
-            transform: scale(1.08) translateY(-6px); /* Scale up and lift */
-            box-shadow: 0 12px 28px rgba(200, 200, 200, 0.1); /* Softer, more prominent shadow */
-        }
-
-        .tile:hover svg {
-            stroke: #ffffff; /* Change icon color to white on hover */
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>rusciv — Russia as a strategy game</title>
+  <meta name="description" content="Russia drawn like a 4X strategy map: hex terrain, cities, regions and lenses, built from official statistics. Borders as the Russian government draws them.">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%232a4d8f'/%3E%3Cpath fill='%23f8f0d8' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
+  <!-- Social cards. Crawlers need absolute URLs: if you host your own copy, set absolute URLs here
+       (og:url, og:image, twitter:image, canonical). og-image.png is a 1200x630 render of the home view. -->
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://kybernetika.ai/">
+  <meta property="og:url" content="https://kybernetika.ai/">
+  <meta property="og:site_name" content="rusciv">
+  <meta property="og:title" content="Russia as a strategy-game map">
+  <meta property="og:description" content="The real U.S. economy drawn like a 4X strategy map: hex terrain, cities with yields, lenses and resources, all from public data (Census ACS, BEA, NOAA, USGS, EIA).">
+  <meta property="og:image" content="https://kybernetika.ai/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hex map of Russia with city banners, in the style of a strategy game">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Russia as a strategy-game map">
+  <meta name="twitter:description" content="The real U.S. economy drawn like a 4X strategy map, from public data.">
+  <meta name="twitter:image" content="https://kybernetika.ai/og-image.png">
+  <meta name="twitter:image:alt" content="Hex map of Russia with city banners, in the style of a strategy game">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-black text-neutral-300 flex flex-col min-h-screen items-center antialiased">
+<body>
+  <header id="topbar">
+    <div class="brand" title="Russia"><span class="brand-emblem" aria-hidden="true">★</span><span class="brand-text">Russia</span></div>
+    <div id="yields" class="yields" aria-label="National yields"></div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true"></span>
+      <input id="search-input" type="search" placeholder="Search cities &amp; regions" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Search cities and regions (/ or Ctrl K)">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn"></div>
+    <div class="tb-buttons">
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Share this view" title="Share: copy a link or download an image"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="Keyboard and mouse help" title="Help (?)"></button>
+      <button id="btn-pedia" class="btn" aria-label="Open the Almanac" title="What every number means and where it comes from"></button>
+    </div>
+  </header>
 
-    <header class="w-full py-10 md:py-16 px-4">
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white text-center">Explore Our Core Elements</h1>
-    </header>
+  <canvas id="map" role="img" aria-label="Hex map of Russia"></canvas>
 
-    <main class="flex-grow flex flex-col items-center justify-center w-full px-4 py-8">
-        <a href="http://qa.kybernetika.ai/"> 
-        <div class="flex flex-col sm:flex-row items-center sm:justify-center gap-5 w-full sm:w-auto">
-            <div class="tile w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 bg-neutral-900 border border-neutral-700 rounded-md flex flex-col items-center justify-center text-center p-3 sm:p-4 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2 text-neutral-400 transition-colors duration-300 ease-in-out"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-                <span class="text-base sm:text-lg font-semibold">Book</span>
-            </div>
-             
-                <div class="tile w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 bg-neutral-900 border border-neutral-700 rounded-md flex flex-col items-center justify-center text-center p-3 sm:p-4 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2 text-neutral-400 transition-colors duration-300 ease-in-out">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                    <path d="M12 17h.01"></path>
-                </svg>
-               <span class="text-base sm:text-lg font-semibold">Q&A</span> 
-            </div>
-            
-            <div class="tile w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 bg-neutral-900 border border-neutral-700 rounded-md flex flex-col items-center justify-center text-center p-3 sm:p-4 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2 text-neutral-400 transition-colors duration-300 ease-in-out">
-                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                </svg>
-                <span class="text-base sm:text-lg font-semibold">Data</span>
-            </div>
-        </div>
-        </a>
-        <div class="flex flex-col sm:flex-row items-center sm:justify-center gap-5 mt-5 w-full sm:w-auto">
-            <div class="tile w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 bg-neutral-900 border border-neutral-700 rounded-md flex flex-col items-center justify-center text-center p-3 sm:p-4 cursor-pointer">
-                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2 text-neutral-400 transition-colors duration-300 ease-in-out">
-                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
-                    <line x1="16" x2="16" y1="2" y2="6"></line>
-                    <line x1="8" x2="8" y1="2" y2="6"></line>
-                    <line x1="3" x2="21" y1="10" y2="10"></line>
-                </svg>
-                <span class="text-base sm:text-lg font-semibold">Events</span>
-            </div>
-            <div class="tile w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 bg-neutral-900 border border-neutral-700 rounded-md flex flex-col items-center justify-center text-center p-3 sm:p-4 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2 text-neutral-400 transition-colors duration-300 ease-in-out">
-                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                    <polygon points="2 17 12 22 22 17"></polygon>
-                    <polygon points="2 12 12 17 22 12"></polygon>
-                </svg>
-                <span class="text-base sm:text-lg font-semibold">Models</span>
-            </div>
-        </div>
-    </main>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="Details"></aside>
 
-    <footer class="w-full py-8 mt-10 md:mt-16 px-4">
-        <p class="text-sm text-neutral-500 text-center">&copy; 2025 Geometric Designs Inc. All rights reserved.</p>
-    </footer>
+  <div id="lens-area">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Choose a lens"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Lens legend"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Map lenses">
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Resources on tiles (R)" title="Show or hide resources on tiles (R)" hidden></button>
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
+    </div>
+  </div>
 
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Minimap: click to jump" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Show the minimap"></button>
+
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="Search results" hidden></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Share" hidden></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="National report" tabindex="-1" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="pedia" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Almanac">
+      <button class="close icon-btn" data-close aria-label="Close the Almanac">✕</button>
+      <nav id="pedia-nav" aria-label="Almanac pages"></nav>
+      <article id="pedia-body"></article>
+    </div>
+  </div>
+
+  <div id="help" class="modal" hidden>
+    <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+  </div>
+
+  <div id="loading">Surveying the land…</div>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
