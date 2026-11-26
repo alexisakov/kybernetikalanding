@@ -36,7 +36,8 @@ export function initPedia(data) {
       capital. A city is the settlement itself, not an agglomeration: Russia has no official metro areas. Its economic
       figures describe its municipality, the unit official statistics are published for.</p>
       <p><b>Missing data stays missing.</b> The census and Rosstat's yearbooks do not cover the four regions joined in
-      2022, so they have borders and terrain here but no cities or figures.</p>
+      2022, so they have borders and terrain here but no figures. Their administrative centres (Donetsk, Lugansk,
+      Melitopol, Genichesk) are marked by name, placed by hand, with no population or economic data.</p>
       <h4>Controls</h4>
       <p>Drag or arrow keys / WASD to pan · scroll, +/– or double-click to zoom · click a city or a region to open it ·
       / or ⌘K to search (English or Russian names) · L to cycle lenses · R to show or hide resources · ? for all shortcuts · Esc to close.</p>

@@ -20,7 +20,11 @@ export function yieldValue(y, v) {
 /** "people" | "visits" | "rub" → the word after a yield's number ("" for money). */
 export const yieldUnitWord = (y) => (y.unit === "rub" ? "" : y.unit === "visits" ? "visits" : y.unit === "people" ? "people" : "");
 
+/** What a city is ordered and drawn by: its population, or the data's drawing hint where it has no figure. */
+export const citySize = (c) => c.population ?? c.art_population ?? 0;
+
 export function popShort(n) {
+  if (n == null) return "–";
   if (n >= 1e7) return Math.round(n / 1e6) + "M";
   if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
   return Math.round(n / 1e3) + "K";

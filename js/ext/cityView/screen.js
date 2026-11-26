@@ -74,7 +74,7 @@ function header(m) {
       </div>
     </div>
     <div class="cv-headline">
-      <div class="cv-big"><span class="lbl">${icon("pop", "👥", { size: 13 })} Population</span><b>${int(c.population)}</b>${growth}</div>
+      <div class="cv-big"><span class="lbl">${icon("pop", "👥", { size: 13 })} Population</span><b>${c.population == null ? "–" : int(c.population)}</b>${c.population == null ? `<span class="cv-sub">no figure</span>` : growth}</div>
       <div class="cv-big"><span class="lbl">${icon("l-income", "💼", { size: 13 })} Average wage</span><b>${c.wage != null ? dollars(c.wage) : "–"}</b>${
         c.wage != null ? `<span class="cv-sub">a month, ${c.gdp != null ? "regional average" : "organisations of the municipality"}</span>` : `<span class="cv-sub">no municipal figure</span>`}</div>
     </div>
@@ -83,6 +83,7 @@ function header(m) {
       ${rankBadge(r.growth, N("growth"), "Growth", r.growth != null ? `Growth: #${r.growth} of ${N("growth")} (1 = fastest growing)` : "")}
     </div>
   </header>
+  ${c.data_note ? `<p class="cv-lead" style="margin:10px 16px 0">${esc(c.data_note)}</p>` : ""}
   <nav class="cv-tabs" aria-label="City View sections">
     ${TABS.map(([id, label, ic]) => `<button type="button" data-tab="${id}">${icon(ic, "•", { size: 14 })}<span>${label}</span></button>`).join("")}
   </nav>`;
@@ -118,7 +119,7 @@ function citizens(m) {
       <div class="cv-card-h"><span>Population ${series.length ? `${series[0].year}–${series.at(-1).year}` : ""}</span>${
         ch != null ? `<span class="${ch >= 0 ? "good" : "bad"}">${signed(ch)}</span>` : ""}</div>
       ${sparkline(series, { fmt: (v) => popShort(v), title: `Population of ${mu?.name || c.name} by year` })}
-      <p class="cv-note">${mu ? `${esc(mu.name)} (${esc(mu.name_ru)})` : "The municipality"}: Rosstat's yearly estimates, re-based on the 2021 census (hence the step around 2021). The banner shows the city proper in the census: ${int(c.population)}.</p>
+      <p class="cv-note"${c.data_note ? " hidden" : ""}>${mu ? `${esc(mu.name)} (${esc(mu.name_ru)})` : "The municipality"}: Rosstat's yearly estimates, re-based on the 2021 census (hence the step around 2021). ${c.population == null ? "" : `The banner shows the city proper in the census: ${int(c.population)}.`}</p>
     </div>
     ${mu ? `<div class="cv-stats">
       ${vit("Births per 1,000 residents", mu.births, mu.vital_year ? ` ${mu.vital_year}` : "")}
@@ -171,7 +172,8 @@ function economy(m) {
   return `
   <section class="cv-sec" id="cv-economy" data-sec="economy" aria-labelledby="cv-h-economy">
     <h3 id="cv-h-economy">${icon("y-gold", "💰", { size: 15 })}Economy</h3>
-    <p class="cv-lead">${c.gdp != null ? `${esc(c.name)} is a federal city, a region in its own right: these are its regional figures, with the country beside them.`
+    <p class="cv-lead">${c.data_note ? "No official figures for this city; the region and the country are shown where they have one."
+      : c.gdp != null ? `${esc(c.name)} is a federal city, a region in its own right: these are its regional figures, with the country beside them.`
       : `Rosstat publishes no gross product for cities. What follows is what official statistics say about the municipality${reg.name ? `, with ${esc(reg.name)} and the country beside it` : ""}.`}</p>
     ${hasYield ? `<h4 class="cv-h4">Yields <span class="muted">rank among cities</span></h4><div class="cv-yields">${yields}</div>` : ""}
     <div class="cv-stats">
@@ -254,7 +256,7 @@ function compare(m) {
   return `
   <section class="cv-sec" id="cv-compare" data-sec="compare" aria-labelledby="cv-h-compare">
     <h3 id="cv-h-compare">${icon("layers", "⚖️", { size: 15 })}Compare</h3>
-    <p class="cv-lead">The ${m.peers.length} cities closest in population. Click one to open it.</p>
+    <p class="cv-lead">${m.peers.length ? `The ${m.peers.length} cities closest in population. Click one to open it.` : "No population figure, so no peers to compare with."}</p>
     <div class="cv-seg" role="group" aria-label="Metrics">
       <button type="button" data-set="size" aria-pressed="true">Size &amp; wages</button>
       <button type="button" data-set="housing" aria-pressed="false">Births, deaths, moves</button>

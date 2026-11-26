@@ -106,6 +106,7 @@ export function growthSpan(o, n = null) {
 }
 
 export const popLine = (o, extra = "") =>
+  o.population == null && o.data_note ? `<div class="cp-pop muted">${icon("pop", "👥", { size: 16 })} No population figure</div>` :
   `<div class="cp-pop">${icon("pop", "👥", { size: 16 })} <b>${int(o.population)}</b> people${o.employed != null ? ` · ${int(o.employed)} employed` : ""}${extra}</div>`;
 
 /**

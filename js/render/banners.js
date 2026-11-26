@@ -1,3 +1,4 @@
+import { citySize } from "../format.js";
 // City banners, drawn in screen space with greedy de-cluttering (selected city first, then biggest cities win).
 //
 //   ┌────────────┬────────────────────────────┬───┐
@@ -603,7 +604,7 @@ export function drawBanners(ctx, cam, w, state, yields, nation = state.nation) {
     const city = pinned ? sel : cities[k];
     if (!pinned) {
       if (city === sel) continue; // already placed
-      if (city.population < minPop || shown >= budget) break; // cities are sorted by population
+      if (citySize(city) < minPop || shown >= budget) break; // cities are sorted by size (population)
     }
     if (city.cell == null) continue;
     const [sx, sy] = cam.toScreen(grid.cx(city.cell), grid.cy(city.cell));
